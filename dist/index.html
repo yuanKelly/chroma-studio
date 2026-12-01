@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#254B40">
+  <meta name="description" content="Find colors that feel right. Explore thoughtful color combinations, extract palettes from images, and preview colors on UI and packaging.">
+  <title>Chroma — Find colors that feel right</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#explore" aria-label="Chroma home"><span class="brand-mark"><i></i><i></i><i></i></span>chroma<span class="brand-dot">.</span></a>
+    <nav aria-label="Main navigation">
+      <button class="nav-item active" data-view="explore">Explore palettes</button>
+      <button class="nav-item" data-view="builder">Palette builder</button>
+      <button class="nav-item" data-view="image">Image to palette</button>
+    </nav>
+    <button class="collection-button" data-view="saved"><span data-icon="bookmark"></span><span>My collection</span><span class="count" id="saved-count">0</span></button>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="mini-spark">✳</span> A playground for your palette</div>
+        <h1>Find colors that<br><em>feel right.</em></h1>
+        <p>Beautiful combinations, waiting to become something.<br>Discover your palette. See it in your world.</p>
+        <div class="hero-actions"><button class="button primary" id="surprise"><span data-icon="shuffle"></span>Inspire me</button><button class="text-button" data-view="image"><span data-icon="image"></span>Start with an image</button></div>
+      </div>
+      <div class="hero-art">
+        <div class="art-background"></div>
+        <img src="./assets/quiet-mornings.jpg" alt="Sage ceramics, butter yellow daisies, ivory packaging, and a forest green sculpture in warm sunlight" class="hero-image">
+        <span class="art-note">A little sunshine,<br>a little sage.</span>
+        <button class="hero-palette" data-open="quiet-mornings" aria-label="Explore the Quiet mornings palette">
+          <span class="hero-palette-title">Quiet mornings <span>Inspired by slow living</span></span>
+          <span class="hero-swatches"><i style="background:#FFE3A7"></i><i style="background:#A7B892"></i><i style="background:#E8DDC6"></i><i style="background:#F7F5EB"></i><i style="background:#435744"></i></span>
+        </button>
+        <span class="art-star">✳</span>
+      </div>
+    </section>
+
+    <section class="library" id="library">
+      <div class="library-heading"><div><span class="eyebrow" id="section-eyebrow">A world of color</span><h2 id="section-title">A palette for every feeling.</h2></div><div class="library-tools"><button id="new-palette" class="button small"><span data-icon="plus"></span>Create palette</button></div></div>
+      <div class="browse-controls">
+        <div class="category-tabs" role="tablist" aria-label="Palette styles" id="category-tabs"></div>
+        <label class="search-box"><span data-icon="search"></span><input id="search" type="search" placeholder="Try sage, romantic, #A7B892…" aria-label="Search palettes"><kbd>/</kbd></label>
+      </div>
+      <div class="results-line"><span id="result-count"></span><span class="results-hint"><span data-icon="pointer"></span>Click a palette to make it yours</span></div>
+      <div id="palette-grid" class="palette-grid"></div>
+      <div class="empty-state" id="empty-state" hidden><span data-icon="search"></span><h3>No palettes here yet</h3><p id="empty-description"></p><button class="button" id="reset-search">Explore all palettes</button></div>
+    </section>
+
+    <section class="image-workspace" id="image-workspace" hidden>
+      <div class="image-intro"><span class="eyebrow">Found it in the real world?</span><h1>Turn inspiration<br>into <em>your palette.</em></h1><p>A photo, a painting, a beautiful piece of packaging.<br>Find the colors hiding in the things you love.</p></div>
+      <div class="drop-zone" id="drop-zone"><span data-icon="image"></span><h2>Drop your image here</h2><p>or choose a JPG, PNG, WebP, or GIF</p><div class="upload-actions"><button class="button primary" id="upload-button">Choose image</button><button class="button" id="try-sample">Try an example</button></div><small>Processed on your device. Your image stays with you.</small><input type="file" id="image-input" accept="image/*" hidden></div>
+      <div class="image-result" id="image-result" hidden><img id="uploaded-image" alt="Your uploaded color inspiration"><div><span class="eyebrow">Colors from your image</span><h2>Your inspiration, distilled.</h2><div id="extracted-swatches" class="extracted-swatches"></div><button class="button primary" id="edit-extracted">Open in palette builder</button><button class="text-button" id="replace-image">Choose another image</button></div></div>
+      <p class="image-note" id="image-source-note"></p><p class="image-error" id="image-error" role="alert"></p>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#explore">chroma.</a><p>Good things start with a little color.</p><span>Made for curious creatives.</span></footer>
+
+  <dialog class="studio-dialog" id="studio-dialog" aria-labelledby="studio-title">
+    <div class="studio-top"><div><span class="eyebrow">Your palette studio</span><h2 id="studio-title">Quiet mornings</h2><p id="studio-description"></p></div><button class="icon-button close-dialog" id="close-studio" aria-label="Close palette studio"><span data-icon="close"></span></button></div>
+    <div class="studio-toolbar"><label class="harmony-label">Harmony <select id="harmony"><option value="analogous">Analogous</option><option value="complementary">Complementary</option><option value="split">Split complementary</option><option value="triadic">Triadic</option><option value="monochromatic">Monochromatic</option></select></label><button class="button small" id="generate"><span data-icon="shuffle"></span>Find matches</button><span class="toolbar-spacer"></span><button class="button small" id="save-current"><span data-icon="bookmark"></span>Save</button><button class="button small" id="copy-css"><span data-icon="code"></span>Copy CSS</button><button class="button small primary" id="export"><span data-icon="download"></span>Export</button></div>
+    <div class="studio-swatches" id="studio-swatches"></div>
+    <div class="studio-bottom"><section class="preview-section"><div class="preview-heading"><h3>See it in context</h3><div class="preview-tabs" role="tablist" aria-label="Design preview"><button role="tab" aria-selected="true" class="active" data-preview="ui">UI design</button><button role="tab" aria-selected="false" data-preview="packaging">Packaging</button></div></div><div class="design-preview" id="design-preview"></div></section><aside class="color-details"><span class="eyebrow">Selected color</span><div class="selected-color-heading"><i id="selected-dot"></i><h3 id="selected-name"></h3><span id="selected-hex"></span></div><dl><div><dt>RGB</dt><dd id="info-rgb"></dd></div><div><dt>HSL</dt><dd id="info-hsl"></dd></div><div><dt>CMYK*</dt><dd id="info-cmyk"></dd></div></dl><div class="contrast-card"><div><span>Text on background</span><b id="contrast-badge"></b></div><div class="contrast-sample" id="contrast-sample">Aa <span id="contrast-ratio"></span></div><small>Checks swatch 5 on swatch 4. AA body text ≥ 4.5:1.</small></div><p class="detail-note">*CMYK is an estimate. Final print colors depend on your printer, paper, and color profile.</p></aside></div>
+  </dialog>
+
+  <dialog class="export-dialog" id="export-dialog" aria-labelledby="export-title"><div class="export-heading"><h2 id="export-title">Take your colors with you.</h2><button class="icon-button" id="close-export" aria-label="Close export"><span data-icon="close"></span></button></div><p>Named colors. Ready-to-use code. Your next design starts here.</p><div class="export-options"><button data-export="css"><span data-icon="code"></span><b>Copy CSS variables</b><span>Named colors + semantic roles</span></button><button data-export="tailwind"><span data-icon="code"></span><b>Copy Tailwind theme</b><span>Tailwind CSS v4 @theme</span></button><button data-export="json"><span data-icon="download"></span><b>JSON tokens</b><span>Download names and color values</span></button><button data-export="svg"><span data-icon="image"></span><b>Palette artwork</b><span>Download an SVG swatch card</span></button><button data-export="hex"><span data-icon="copy"></span><b>Copy HEX palette</b><span>All five colors in one click</span></button></div><pre class="code-preview"><code id="export-code"></code></pre></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

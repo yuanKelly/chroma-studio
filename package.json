@@ -1,0 +1,15 @@
+{
+  "name": "chroma-color-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A browser-based palette studio for UI, packaging, and visual design.",
+  "scripts": {
+    "start": "node server.mjs",
+    "check": "node --check dist/app.js && node --check dist/color-engine.js && node --check dist/palettes.js && node --check server.mjs",
+    "test": "node tests/color-engine.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
