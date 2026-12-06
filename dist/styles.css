@@ -54,3 +54,14 @@
 .custom-card-scene{height:100%;width:100%}.custom-card-scene .package-scene{padding-bottom:12px;gap:12px}.custom-card-scene .box-mock{height:110px;width:85px;padding-top:10px}.custom-card-scene .box-mock b{font-size:18px}.custom-card-scene .box-mock span{font-size:5px}.custom-card-scene .box-art{height:40px;width:34px;bottom:12px}.custom-card-scene .box-art:after{width:26px;height:26px;left:17px}.custom-card-scene .bottle-mock{height:87px;width:50px}.custom-card-scene .bottle-mock b{font-size:22px}.custom-card-scene .bottle-mock:before{width:30px;height:18px;top:-17px}.custom-card-scene .bottle-mock:after{font-size:4px;bottom:20px}.export-dialog{max-height:92vh;overflow-y:auto}.card-art,.palette-card[data-style=traditional] .card-art{height:auto;aspect-ratio:1.8}.card-art img{position:absolute;inset:0}.card-art>.custom-card-scene{position:absolute;inset:0}
 .studio-color:focus-within{outline:3px solid #b89c51;outline-offset:-3px}.studio-color:focus-within .swatch-edit{opacity:.8}.image-note{text-align:center;color:var(--muted);font-size:13px;margin-top:16px}.upload-actions{display:flex;gap:10px;justify-content:center}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
+
+/* Hero wheel */
+.hero-wheel{background:var(--wheel-bg,#f7f5eb);transition:background-color .9s ease;filter:none;border:1px solid #2435291a;container-type:size;overflow:hidden}
+.hero-wheel .wheel{stroke:none;position:absolute;top:7%;right:7%;width:min(250px,80cqw,84cqh);height:auto;aspect-ratio:1;display:block;touch-action:none;cursor:grab;border-radius:50%;filter:drop-shadow(0 10px 22px #20352920)}
+.hero-wheel .wheel:active{cursor:grabbing}
+.hero-wheel .wheel:focus-visible{outline:3px solid var(--green);outline-offset:4px}
+.wheel-shape{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+.wheel-dots circle{stroke:var(--ink);stroke-width:2.2}
+.wheel-core{stroke:#fffefb;stroke-width:4;transition:fill .9s ease}
+.wheel-pointer{fill:var(--ink);stroke:#fffefb;stroke-width:2;stroke-linejoin:round}
+@media(prefers-reduced-motion:reduce){.hero-wheel,.wheel-core{transition:none}}

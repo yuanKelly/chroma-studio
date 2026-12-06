@@ -277,4 +277,83 @@ $('#edit-extracted').addEventListener('click',()=>{
 document.addEventListener('keydown',event=>{if(event.key==='/'&&!dialog.open&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)&&view!=='image'){event.preventDefault();$('#search').focus();}});
 window.addEventListener('hashchange',()=>setView(location.hash.slice(1)));
 window.addEventListener('storage',event=>{if(event.key===storageKey)location.reload();});
-paintIcons();setView(location.hash.slice(1)||'explore');
+// Hero wheel: a hue ring painted with the library's own colors that turns through the curated palettes.
+function initHeroWheel() {
+  const wheel=$('#wheel'),frame=$('#hero-wheel'),card=$('.hero-palette');if(!wheel||!frame||!card)return;
+  const title=$('.hero-palette-title',card),subtitle=$('.hero-palette-title>span',card),swatches=$('.hero-swatches',card);
+  const D=Math.PI/180,reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  const gap=(a,b)=>{const d=Math.abs(a-b)%360;return d>180?360-d:d;};
+  const pt=(r,a)=>`${(r*Math.cos(a)).toFixed(2)},${(r*Math.sin(a)).toFixed(2)}`;
+  const chromatic=PALETTES.flatMap(p=>p.colors).map(hex=>({hex,...hexToHsl(hex)})).filter(c=>c.s>=22&&c.l>=28&&c.l<=82);
+  let ring='';
+  for(let i=0;i<24;i++){
+    const h=i*15,a0=(h-97.5)*D,a1=(h-82.5)*D;
+    const {c}=chromatic.reduce((best,c)=>{const score=gap(c.h,h)+Math.abs(c.l-58)*.4;return score<best.score?{c,score}:best;},{score:Infinity});
+    ring+=`<path d="M${pt(62,a0)} L${pt(100,a0)} A100,100 0 0 1 ${pt(100,a1)} L${pt(62,a1)} A62,62 0 0 0 ${pt(62,a0)}Z" fill="${c.hex}"/>`;
+  }
+  wheel.innerHTML=`<g class="wheel-turn"><g>${ring}</g><polygon class="wheel-shape"/><g class="wheel-dots"></g></g><circle class="wheel-core" r="40"/><path class="wheel-pointer" d="M-7,-110 L7,-110 L0,-99Z"/>`;
+  // The wheel spins slowly on its own; whichever palette's main color is under the top pointer is featured.
+  const order=PALETTES.map(p=>({p,h:hexToHsl(p.colors[0]).h})).sort((a,b)=>a.h-b.h).map(x=>x.p);
+  wheel.setAttribute('aria-valuemax',String(order.length));
+  const turn=$('.wheel-turn',wheel),huesOf=p=>p.colors.slice(0,3).map(c=>hexToHsl(c).h),wrap=d=>((d%360)+540)%360-180;
+  const SPIN=4,RESUME_AFTER=4000; // degrees per second; idle time before spinning again after a drag or key press
+  let index=Math.max(0,order.findIndex(p=>p.id===card.dataset.open)),hues=huesOf(order[index]),targetHues=hues,rot=hues[0],snap=null;
+  let paused=false,visible=false,drag=null,resumeAt=0,raf=0,last=0;
+  function draw() {
+    turn.setAttribute('transform',`rotate(${(-rot).toFixed(2)})`);
+    const p=order[index],pts=hues.map(h=>[81*Math.cos((h-90)*D),81*Math.sin((h-90)*D)]);
+    $('.wheel-shape',wheel).setAttribute('points',pts.map(q=>q.map(v=>v.toFixed(1)).join(',')).join(' '));
+    $('.wheel-dots',wheel).innerHTML=pts.map((q,i)=>`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${i?7:10}" fill="${p.colors[i]}"/>`).join('');
+  }
+  function feature(i) {
+    index=(i+order.length)%order.length;
+    const p=order[index];targetHues=huesOf(p);
+    frame.style.setProperty('--wheel-bg',p.colors[3]);
+    $('.wheel-core',wheel).style.fill=p.colors[1];
+    wheel.setAttribute('aria-valuenow',String(index+1));wheel.setAttribute('aria-valuetext',p.name);
+    card.dataset.open=p.id;card.setAttribute('aria-label',`Explore the ${p.name} palette`);
+    title.firstChild.nodeValue=`${p.name} `;subtitle.textContent=(p.tags||[]).slice(0,2).join(' · ');
+    swatches.innerHTML=p.colors.map(c=>`<i style="background:${c}"></i>`).join('');
+  }
+  function followPointer() {
+    let best=index,bestGap=Infinity;
+    order.forEach((p,i)=>{const g=gap(hexToHsl(p.colors[0]).h,rot);if(g<bestGap){best=i;bestGap=g;}});
+    if(best!==index)feature(best);
+  }
+  function tick(now) {
+    const dt=Math.min(.05,(now-(last||now))/1000);last=now;
+    if(reduce.matches){if(snap!==null){rot=snap;snap=null;}hues=targetHues;}
+    else {
+      if(snap!==null){const d=wrap(snap-rot);rot+=d*Math.min(1,dt*7);if(Math.abs(d)<.05){rot=snap;snap=null;}}
+      else if(drag===null&&!paused&&now>=resumeAt){rot+=dt*SPIN;followPointer();}
+      hues=hues.map((h,i)=>h+wrap(targetHues[i]-h)*Math.min(1,dt*8));
+    }
+    draw();
+    raf=visible&&!document.hidden?requestAnimationFrame(tick):0;
+  }
+  const run=()=>{if(!raf&&visible&&!document.hidden){last=0;raf=requestAnimationFrame(tick);}};
+  const hold=()=>{resumeAt=performance.now()+RESUME_AFTER;};
+  // Dragging turns the dial by hand; on release it settles on the featured palette.
+  const angleOf=event=>{const r=wheel.getBoundingClientRect();return Math.atan2(event.clientY-r.top-r.height/2,event.clientX-r.left-r.width/2)/D;};
+  wheel.addEventListener('pointerdown',event=>{snap=null;wheel.setPointerCapture(event.pointerId);drag=angleOf(event);});
+  wheel.addEventListener('pointermove',event=>{
+    if(drag===null||!wheel.hasPointerCapture(event.pointerId))return;
+    const a=angleOf(event);rot-=wrap(a-drag);drag=a;followPointer();
+  });
+  const release=()=>{if(drag===null)return;drag=null;snap=targetHues[0];hold();};
+  wheel.addEventListener('pointerup',release);wheel.addEventListener('pointercancel',release);
+  wheel.addEventListener('keydown',event=>{
+    const step={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[event.key];
+    if(step===undefined&&!['Home','End'].includes(event.key))return;
+    event.preventDefault();
+    feature(event.key==='Home'?0:event.key==='End'?order.length-1:index+step);snap=targetHues[0];hold();run();
+  });
+  const art=$('.hero-art');
+  art.addEventListener('pointerenter',()=>{paused=true;});art.addEventListener('pointerleave',()=>{paused=false;});
+  art.addEventListener('focusin',()=>{paused=true;});art.addEventListener('focusout',()=>{paused=false;});
+  new IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting);run();}).observe(wheel);
+  document.addEventListener('visibilitychange',run);
+  feature(index);draw();
+}
+
+paintIcons();initHeroWheel();setView(location.hash.slice(1)||'explore');
