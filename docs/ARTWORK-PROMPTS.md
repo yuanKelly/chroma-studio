@@ -113,3 +113,25 @@ Use case: photorealistic-natural. Primary request: intimate tranquil bamboo gard
 ```text
 Use case: photorealistic-natural. Primary request: golden ginger-lily flowers arching gracefully from an exquisite deep mineral indigo porcelain vase on a pale porcelain table, an indigo tea bowl and softly crumpled pale blue linen, warm morning light and soft botanical shadows. Color palette ginger yellow #FFC773, mineral indigo #065279, mountain blue #97B2C8, porcelain white #F1EEE5, deep blue ink #143A50. Fine art floral still life, tactile porcelain and linen, elegantly restrained modern composition with generous breathing room.
 ```
+
+## Interior design studies
+
+These three interiors were generated with the built-in image tool and converted to JPEG for the gallery.
+
+### silver-current
+
+```text
+Use case: photorealistic-natural. Original Chroma palette gallery asset. Quiet apartment living room. Chalk-white #F3F2EA walls frame a periwinkle #8584A8 upholstered sofa and a large silver-slate #ABB6C2 rug. Indigo #182B4D low cabinet, one muted cobalt #466DA3 cushion. Tall window with diffused daylight. A wide horizontal 3:2 interior architecture photograph, with a believable full room clearly visible and a focal furniture grouping that survives a modest crop. Elevated editorial interiors, restrained saturation, real fabric and surface textures, uncluttered composition. Use the five listed palette colors for the room, with one color dominant, and keep contrasting hues as small accents. No people, text, printed lettering, swatches, logos or borders.
+```
+
+### vermilion-passage
+
+```text
+Use case: photorealistic-natural. Original Chroma palette gallery asset. Architectural study with navy ink #192743 built-in bookcases, mineral cobalt #355587 walls, a single brick-red #AD493F upholstered reading chair and a dusty rose #AA7480 rug. Champagne #E9D5AB linen curtain. Late-afternoon side light. A wide horizontal 3:2 interior architecture photograph, with a believable full room clearly visible and a focal furniture grouping that survives a modest crop. Elevated editorial interiors, restrained saturation, real fabric and surface textures, uncluttered composition. Use the five listed palette colors for the room, with one color dominant, and keep contrasting hues as small accents. No people, text, printed lettering, swatches, logos or borders.
+```
+
+### tangerine-pool
+
+```text
+Use case: photorealistic-natural. Original Chroma palette gallery asset. Spa-like residential bathroom. Mint white #ECF3ED plaster, seafoam #AED2C5 shower tile, muted turquoise #70A8A1 vanity, deep teal #2E5756 edging and a folded burnt apricot #CE8755 towel. Natural daylight with realistic reflections. A wide horizontal 3:2 interior architecture photograph, with a believable full room clearly visible and a focal furniture grouping that survives a modest crop. Elevated editorial interiors, restrained saturation, real fabric and surface textures, uncluttered composition. Use the five listed palette colors for the room, with one color dominant, and keep contrasting hues as small accents. No people, text, printed lettering, swatches, logos or borders.
+```

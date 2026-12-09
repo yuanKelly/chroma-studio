@@ -4,7 +4,7 @@ A color studio for finding combinations that feel right, then trying them on UI 
 
 ## Features
 
-- Browse 18 original artistic palette scenes in four style tabs, and search by mood, named color, or hex code.
+- Browse 21 original artistic palette scenes in four style tabs, and search by mood, named color, or hex code.
 - Build and adjust palettes using color harmony relationships.
 - Extract a palette from an uploaded image, processed locally in the browser.
 - Preview combinations on UI and packaging examples.

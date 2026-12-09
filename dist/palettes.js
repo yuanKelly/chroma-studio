@@ -549,5 +549,86 @@ export const PALETTES = [
       "Deep blue ink"
     ],
     "image": "ginger-and-indigo.jpg"
+  },
+  {
+    "id": "silver-current",
+    "name": "Silver current",
+    "category": "serene",
+    "description": "Periwinkle and muted cobalt soften an indigo palette with chalk white.",
+    "tags": [
+      "periwinkle",
+      "indigo",
+      "cobalt",
+      "cool"
+    ],
+    "colors": [
+      "#466DA3",
+      "#8584A8",
+      "#ABB6C2",
+      "#182B4D",
+      "#F3F2EA"
+    ],
+    "names": [
+      "Muted cobalt",
+      "Periwinkle glaze",
+      "Silver slate",
+      "Indigo ink",
+      "Chalk white"
+    ],
+    "image": "silver-current.jpg"
+  },
+  {
+    "id": "vermilion-passage",
+    "name": "Vermilion passage",
+    "category": "bold",
+    "description": "Brick red gives mineral cobalt and dusty rose a warm focal point.",
+    "tags": [
+      "brick red",
+      "cobalt",
+      "dusty rose",
+      "contrast"
+    ],
+    "colors": [
+      "#AD493F",
+      "#355587",
+      "#AA7480",
+      "#192743",
+      "#E9D5AB"
+    ],
+    "names": [
+      "Brick red",
+      "Mineral cobalt",
+      "Dusty rose",
+      "Navy ink",
+      "Champagne"
+    ],
+    "image": "vermilion-passage.jpg"
+  },
+  {
+    "id": "tangerine-pool",
+    "name": "Tangerine pool",
+    "category": "bold",
+    "description": "Burnt apricot adds warmth to seafoam and muted turquoise.",
+    "tags": [
+      "seafoam",
+      "apricot",
+      "turquoise",
+      "teal"
+    ],
+    "colors": [
+      "#CE8755",
+      "#70A8A1",
+      "#AED2C5",
+      "#ECF3ED",
+      "#2E5756"
+    ],
+    "names": [
+      "Burnt apricot",
+      "Muted turquoise",
+      "Seafoam",
+      "Mint white",
+      "Deep teal"
+    ],
+    "image": "tangerine-pool.jpg"
   }
 ];
